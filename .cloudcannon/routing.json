@@ -1,0 +1,17 @@
+{
+  "headers": [
+    {
+      "match": "/Control/.*",
+      "headers": [
+        {
+          "name": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate"
+        },
+        {
+          "name": "CDN-Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}
