@@ -1,14 +1,29 @@
 # 1. Bloqueo de indexación solo en dominios espejo y origen
+https://origen.steviewonder.es/
+  X-Robots-Tag: noindex, nofollow
+
 https://origen.steviewonder.es/*
   X-Robots-Tag: noindex, nofollow
 
-https://*.pages.dev/*
+https://steviewonder.pages.dev/
   X-Robots-Tag: noindex, nofollow
 
-https://*.netlify.app/*
+https://steviewonder.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
-# 2. Reglas de caché (equivalentes a tu vercel.json y firebase.json)
+https://steviewonder2.pages.dev/
+  X-Robots-Tag: noindex, nofollow
+
+https://steviewonder2.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://steviewonder.netlify.app/
+  X-Robots-Tag: noindex, nofollow
+
+https://steviewonder.netlify.app/*
+  X-Robots-Tag: noindex, nofollow
+
+# 2. Reglas de caché
 /Control/*
   Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 
