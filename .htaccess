@@ -1,26 +1,59 @@
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -MultiViews
+
+<IfModule mod_headers.c>
+    # A. Recursos estáticos (images, js, css): 1 día
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp|avif|svg|ico|css|js|woff|woff2)$">
+        Header set Cache-Control "public, max-age=86409, immutable"
+        Header set CDN-Cache-Control "public, max-age=86406, immutable"
+    </FilesMatch>
+
+    # B. Páginas HTML normales: 2 hora
+    <FilesMatch "\.html$">
+        Header set Cache-Control "public, max-age=7206, must-revalidate"
+        Header set CDN-Cache-Control "public, max-age=7206"
+    </FilesMatch>
+
+    # C. Página 404 sin caché
+    <Files "404.html">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set CDN-Cache-Control "no-store"
+    </Files>
+     
+    # D. Carpeta específica sin caché
+    <If "%{REQUEST_URI} =~ m#^/Control(/|$)#">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set CDN-Cache-Control "no-store"
+    </If>
+    
+</IfModule>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
 
-    # 0. Redirigir cualquier /index o /index.html (en raíz o subcarpetas) a su carpeta limpia
+    # 1. Redirecciones específicas primero (1 solo salto 301, sin encadenar)
+    RewriteRule ^1971-Greatest\.Hits\.2(\.html)?$ /1971-Greatest-Hits2 [R=301,L,NC]
+    RewriteRule ^optimismo\.2012(\.html)?$ /optimismo [R=301,L,NC]
+    RewriteRule ^Canciones(\.html)?$ /songs [R=301,L,NC]
+    RewriteRule ^videos(\.html)?$ /songs [R=301,L,NC]
+    RewriteRule ^en/1971-Greatest\.Hits\.2(\.html)?$ /en/1971-Greatest-Hits2 [R=301,L,NC]
+    RewriteRule ^en/optimismo\.2012(\.html)?$ /en/optimismo [R=301,L,NC]
+    RewriteRule ^en/Canciones(\.html)?$ /en/songs [R=301,L,NC]
+    RewriteRule ^en/videos(\.html)?$ /en/songs [R=301,L,NC]
+
+    # 2. Limpieza de index.html y extensión .html
     RewriteCond %{THE_REQUEST} \s/+(.*/)?index(\.html)?[\s?] [NC]
     RewriteRule ^ /%1 [R=301,L]
 
-    # 1. Redirigir externamente de .html a sin .html (excluyendo index.html)
     RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
     RewriteRule ^ /%1 [R=301,L,NE]
 
-    # 2. Reescritura interna: Servir el archivo .html sin mostrarlo en la URL
+    # 3. Carga interna de archivos .html sin extensión
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME}.html -f
-    RewriteRule ^(.+)$ $1.html [L]
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+    RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
-
-ErrorDocument 404 /404.html
-
-
-
 
