@@ -31,6 +31,7 @@
     <link rel="preconnect" href="//fonts.googleapis.com">
     <link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
 	<link rel="preconnect" href="//cdn.steviewonder.es">
+	<link href="pagefind/pagefind-ui.css" rel="stylesheet">
     <link rel="stylesheet" href="css/basic-styleb.css">
     <!-- end CSS-->
     <!-- JS-->
@@ -63,7 +64,7 @@
 <div id="main" class="wrapper">
 
       <!-- content area -->
-<section id="content" class="wide-content" style=" padding:10px; background-color:rgba(36, 33, 66, 0.4); background-image: url('//cdn.steviewonder.es/IMAGENES/Fondo-rojo2.jpg'); width: 100%; border-radius:18px">
+<section id="content" class="wide-content" style="padding:10px; background-color:rgba(36, 33, 66, 0.4); background-image: url('//cdn.steviewonder.es/IMAGENES/Fondo-rojo2.jpg'); width: 100%; border-radius:18px">
 
 <div style="text-align: center; border-radius:18px; background-color:#5A1000; background-image: url('//cdn.steviewonder.es/IMAGENES/Fondo-rojo2.jpg'); width: 100%; "><br>
           <font face="Comic Sans MS" size="6">Un hombre, un músico, un artista</font>
@@ -72,10 +73,31 @@
 
 <div class="row" style="margin-bottom:0px">
 <div class="grid_12" style="padding:5px ;margin:0px 0px 0px 0px; background-color:rgba(36, 33, 66, 0.4); border-radius:12px; border:groove #AD0A0A">
-		<!-- Begin HTML Searchbox Code -->
-        <form style="margin:0px 0px 10px 0px" method="get" action="search2"><img src="IMAGENES/lupa.png" alt="Buscador"  style="margin-bottom:-8px" title="Buscador Stevie Wonder"/> <input style="background-color: #AFFCF8" name="q" size="18" value="" type="text" aria-label="Buscar"><button style="margin:0 0 0 3px; color: #fff; font-size:16px; font-weight: bold; border: #fff 2px solid; background-color: #4d90fe" type="submit">Buscar</button>
+	<!-- Begin HTML Searchbox Code -->
+        <!-- Contenedor del buscador Pagefind-->
+<div id="buscador"></div>
+<script src="pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({
+      element: "#buscador",
+      showSubResults: false,
+      showImages: false,
+      translations: {
+        placeholder: "Buscar en la web...",
+        clear_search: "✕",
+        load_more: "Ver más resultados",
+        zero_results: "Sin resultados para «[SEARCH_TERM]»",
+        many_results: "[COUNT] resultados encontrados",
+        one_result: "1 resultado encontrado",
+        searching: "Buscando..."
+      }
+    });
+  });
+</script>
+         <!-- End HTML Searchbox Code -->
 <!-- End HTML Searchbox Code -->
-		&nbsp;&nbsp;&nbsp;<b>Translate</b><a href="en/"><img src="//cdn.steviewonder.es/IMAGENES/banderaeeuu.gif" alt="Translate english" title="Translate english" border="1" height="18" width="33"></a> <a href="en/"><img src="//cdn.steviewonder.es/IMAGENES/banderaengland.gif" alt="Translate english" title="Translate english" border="1" height="18" width="33"></a> </form>
+		<b>Translate</b><a href="en/"><img src="//cdn.steviewonder.es/IMAGENES/banderaeeuu.gif" alt="Translate english" title="Translate english" border="1" height="18" width="33"></a> <a href="en/"><img src="//cdn.steviewonder.es/IMAGENES/banderaengland.gif" alt="Translate english" title="Translate english" border="1" height="18" width="33"></a>
 
 </div>
 </div>

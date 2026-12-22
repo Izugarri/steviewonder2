@@ -30,6 +30,7 @@
     <link rel="preconnect" href="//fonts.googleapis.com">
     <link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
 	<link rel="preconnect" href="//cdn.steviewonder.es">
+	<link href="pagefind/pagefind-ui.css" rel="stylesheet">
     <link rel="stylesheet" href="css/basic-styleb.css">
     <!-- end CSS-->
     <!-- JS-->
@@ -69,10 +70,30 @@
 
 <div class="row" style="margin-bottom:0px">
 <div class="grid_12" style="padding:5px ;margin:0px 0px 0px 0px; background-color:rgba(36, 33, 66, 0.4); border-radius:12px; border:groove #AD0A0A">
-		<!-- Begin HTML Searchbox Code -->
-        <form style="margin:0px 0px 10px 0px" method="get" action="search2"><img src="../IMAGENES/lupa.png" alt="search"  style="margin-bottom:-8px" title="Stevie Wonder search"/> <input style="background-color: #AFFCF8" name="q" size="18" value="" type="text" aria-label="Search"><button style="margin:0 0 0 3px; color: #fff; font-size:16px; font-weight: bold; border: #fff 2px solid; background-color: #4d90fe" type="submit">Search</button>
-<!-- End HTML Searchbox Code -->
-		&nbsp;&nbsp;&nbsp;<b>Original Spanish</b><a href="../"><img src="//cdn.steviewonder.es/IMAGENES/banderaesp.gif" alt="Original spanish version" title="Original spanish" border="1" height="18" width="33"></a> </form>
+<!-- Begin HTML Searchbox Code -->
+        <!-- Contenedor del buscador Pagefind-->
+<div id="buscador"></div>
+<script src="pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({
+      element: "#buscador",
+      showSubResults: false,
+      showImages: false,
+      translations: {
+        placeholder: "Search in the web...",
+        clear_search: "✕",
+        load_more: "See more results",
+        zero_results: "No results for «[SEARCH_TERM]»",
+        many_results: "[COUNT] results found",
+        one_result: "1 result found",
+        searching: "Searching..."
+      }
+    });
+  });
+</script>
+         <!-- End HTML Searchbox Code -->
+<b>Original Spanish</b><a href="../"><img src="//cdn.steviewonder.es/IMAGENES/banderaesp.gif" alt="Original spanish version" title="Original spanish" border="1" height="18" width="33"></a> </form>
 
 </div>
 </div>

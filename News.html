@@ -25,7 +25,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"/>
     <link rel="shortcut icon" href="//cdn.steviewonder.es/images/favicon.ico" type="image/x-icon">
     <!-- CSS-->
-    
+    <link href="pagefind/pagefind-ui.css" rel="stylesheet">
     <link rel="stylesheet" href="css/basic-styleb.css">
     <!-- end CSS-->
     <!-- JS-->
@@ -70,7 +70,28 @@
            
             <div style="text-align: center;"><img alt="Stevie" src="images/News.gif" border="0"></div> 
 			<!-- Begin HTML Searchbox Code -->
-        <form style="margin:0px 0px 0px 0px" method="get" action="search2"><img src="IMAGENES/lupa.png" alt="Buscador" style="margin-bottom:-8px" title="Buscador Stevie Wonder"/><input style="background-color: #AFFCF8" name="q" size="17" value="" type="text" aria-label="Buscar"> <button style="margin:0 0 0 3px; color: #fff; font-size:16px; font-weight: bold; border: #fff 2px solid; background-color: #4d90fe" type="submit">Buscar</button>
+        <!-- Contenedor del buscador Pagefind-->
+<div id="buscador"></div>
+<script src="pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({
+      element: "#buscador",
+      showSubResults: false,
+      showImages: false,
+      translations: {
+        placeholder: "Buscar en la web...",
+        clear_search: "✕",
+        load_more: "Ver más resultados",
+        zero_results: "Sin resultados para «[SEARCH_TERM]»",
+        many_results: "[COUNT] resultados encontrados",
+        one_result: "1 resultado encontrado",
+        searching: "Buscando..."
+      }
+    });
+  });
+</script>
+         <!-- End HTML Searchbox Code -->
 <!-- End HTML Searchbox Code -->
             </div>   
 
