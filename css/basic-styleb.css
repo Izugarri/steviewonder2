@@ -1210,6 +1210,13 @@ Comienzo buscador Pagefind
   border-radius: 3px !important;
 }
 
+/* Color e intensidad del texto de indicación (placeholder) */
+#buscador .pagefind-ui__search-input::placeholder {
+  color: #6b7280 !important; /* Gris medio legible sobre blanco */
+  opacity: 1 !important;
+}
+
+
 /* Icono de lupa y botón limpiar */
 #buscador .pagefind-ui__form::before {
   top: 7px !important;
