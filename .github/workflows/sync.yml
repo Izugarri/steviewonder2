@@ -1,0 +1,32 @@
+name: Sincronizar desde izugarri2
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Clonar repositorio destino
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+
+      - name: Traer cambios y mantener el workflow
+        run: |
+          git config user.name "izugarri"
+          git config user.email "steviewonder@steviewonder.es"
+          cp .github/workflows/sync.yml /tmp/sync.yml
+          git remote add origen https://github.com/izugarri2/steviewonder.git
+          git fetch origen
+          git reset --hard origen/gh-pages
+          mkdir -p .github/workflows
+          cp /tmp/sync.yml .github/workflows/sync.yml
+          git add .github/workflows/sync.yml
+          git commit -m "Mantener sincronizador" || true
+          git push --force origin gh-pages
