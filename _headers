@@ -24,8 +24,6 @@ https://steviewonder.netlify.app/*
   X-Robots-Tag: noindex, nofollow
 
 # 2. Reglas de caché
-/Control/*
-  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 
 /*/images/*
   Cache-Control: public, max-age=3000002
@@ -41,3 +39,14 @@ https://steviewonder.netlify.app/*
 
 /*.js
   Cache-Control: public, max-age=86402, s-maxage=32000004
+
+/*Control*
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+  CDN-Cache-Control: no-store
+
+/*control*
+  Cache-Control: no-store, no-cache, must-revalidate, max-age=0
+  CDN-Cache-Control: no-store
+
+/pagefind/*
+  Access-Control-Allow-Origin: *

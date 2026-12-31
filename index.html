@@ -73,14 +73,17 @@
 
 <div class="row" style="margin-bottom:0px">
 <div class="grid_12" style="padding:5px ;margin:0px 0px 0px 0px; background-color:rgba(36, 33, 66, 0.4); border-radius:12px; border:groove #AD0A0A">
-	<!-- Begin HTML Searchbox Code -->
         <!-- Contenedor del buscador Pagefind-->
 <div id="buscador"></div>
-<script src="pagefind/pagefind-ui.js"></script>
+<!-- 2. Ruta completa al script JS -->
+<script src="https://web.steviewonder.es/pagefind/pagefind-ui.js"></script>
 <script>
   window.addEventListener('DOMContentLoaded', () => {
     new PagefindUI({
       element: "#buscador",
+	  // 3. Ruta completa a la carpeta pagefind con barra final
+      bundlePath: "https://web.steviewonder.es/pagefind/",
+	  baseUrl: "/",
       showSubResults: false,
       showImages: false,
       translations: {
@@ -359,7 +362,7 @@
             <div style="text-align:center"> <a href="Biografia">Biografía</a> | <a href="discografia">Discografía</a> | <a href="songs">Videos/Letras</a> | <a href="fromtheheart">From the heart...</a> | <a href="grammys">Grammys</a> | <a href="topten">Top Ten</a> | <a href="billboard">Billboard</a>
             </div>
           </div>
-          <div id="copyright" class="wrapper clearfix" style="color:#fff; font-size:11px; line-height:1.4em; text-align: center">steviewonder.es ® is a registered trademark. All content © 2008-2026 by izugarria.<br>
+          <div id="copyright" class="wrapper clearfix" style="color:#fff; font-size:11px; line-height:1.4em; text-align: center">steviewonder.es ® is a registered trademark. All content © 2008-2027 by izugarria.<br>
             Todos los contenidos del portal incluyendo, imágenes, vídeo, nombres, marcas y logos, son propiedad de sus respectivos dueños.</div>
 </div></b> 
 </div>
