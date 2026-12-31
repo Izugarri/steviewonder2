@@ -1,0 +1,41 @@
+name: Sincronizar desde izugarri2
+
+on:
+  schedule:
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Clonar repositorio destino
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          fetch-depth: 0
+
+      - name: Comprobar cambios y sincronizar
+        run: |
+          git remote add origen https://github.com/izugarri2/steviewonder.git
+          git fetch origen gh-pages
+
+          COMMIT_ORIGEN=$(git rev-parse origen/gh-pages)
+          COMMIT_LOCAL=$(git rev-parse HEAD~1 2>/dev/null || echo "ninguno")
+
+          if [ "$COMMIT_ORIGEN" == "$COMMIT_LOCAL" ]; then
+            echo "No hay cambios nuevos. Se omite el despliegue."
+            exit 0
+          fi
+
+          git config user.name "izugarri"
+          git config user.email "steviewonder@steviewonder.es"
+          cp .github/workflows/sync.yml /tmp/sync.yml
+          git reset --hard origen/gh-pages
+          mkdir -p .github/workflows
+          cp /tmp/sync.yml .github/workflows/sync.yml
+          git add .github/workflows/sync.yml
+          git commit -m "Mantener sincronizador" || true
+          git push --force origin gh-pages
